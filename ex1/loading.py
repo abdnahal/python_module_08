@@ -1,14 +1,23 @@
 import importlib
 import sys
+from typing import Any
+
+PACKAGE_DESCRIPTIONS = {
+    "pandas":     "Data manipulation ready",
+    "numpy":      "Numerical computation ready",
+    "requests":   "Network access ready",
+    "matplotlib": "Visualization ready",
+}
 
 
-def check_package(package_name: str,) -> bool:
+def check_package(package_name: str) -> bool:
     try:
         module = importlib.import_module(package_name)
 
         version = module.__version__
+        desc = PACKAGE_DESCRIPTIONS.get(package_name, "ready")
 
-        print(f"[OK] {package_name} ({version}) - ready")
+        print(f"[OK] {package_name} ({version}) - {desc}")
         return True
 
     except ImportError:
@@ -19,7 +28,7 @@ def check_package(package_name: str,) -> bool:
 def check_all_dependencies() -> bool:
     print("Checking dependencies:")
 
-    packages = ["pandas", "numpy", "matplotlib"]
+    packages = ["pandas", "numpy", "requests", "matplotlib"]
 
     results = []
     for pack in packages:
@@ -29,7 +38,7 @@ def check_all_dependencies() -> bool:
     return all(results)
 
 
-def generate_matrix_data() -> "pd.DataFrame":
+def generate_matrix_data() -> Any:
     import numpy as np
     import pandas as pd
     print("\nAnalyzing Matrix data...")
@@ -53,7 +62,7 @@ def generate_matrix_data() -> "pd.DataFrame":
     return df
 
 
-def generate_visualization(df: "pd.DataFrame") -> None:
+def generate_visualization(df: Any) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
