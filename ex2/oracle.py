@@ -1,6 +1,11 @@
 import os
 import sys
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    print("ERROR: python-dotenv not installed")
+    print("Run: pip install python-dotenv")
+    sys.exit(1)
 
 
 def load_config() -> dict:
@@ -32,11 +37,11 @@ def display_config(config: dict) -> None:
     print("\nEnvironment security check:")
     print("  [OK] No hardcoded secrets detected")
     print(f"  {'[OK]' if config['api_key']else '[WARNING]'}\
-API_KEY configured")
+ API_KEY configured")
     print(f"  {'[OK]' if config['database_url'] else '[WARNING]'}\
-DATABASE_URL configured")
+ DATABASE_URL configured")
     print(f"  {'[OK]' if config['zion_endpoint'] else '[WARNING]'}\
-ZION_ENDPOINT configured")
+ ZION_ENDPOINT configured")
 
     print(f"\nRunning in {config['matrix_mode'].upper()} mode:")
     if config["matrix_mode"] == "production":
@@ -46,12 +51,6 @@ ZION_ENDPOINT configured")
 
 
 if __name__ == "__main__":
-    try:
-        config = load_config()
-        display_config(config)
-        print("\nThe Oracle sees all configurations.")
-
-    except ImportError:
-        print("ERROR: python-dotenv not installed")
-        print("Run: pip install python-dotenv")
-        sys.exit(1)
+    config = load_config()
+    display_config(config)
+    print("\nThe Oracle sees all configurations.")
